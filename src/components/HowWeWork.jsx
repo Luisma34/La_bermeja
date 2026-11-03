@@ -4,6 +4,8 @@
 
 import { motion } from 'framer-motion'
 
+
+
 const STEPS = [
   {
     number: '01',
@@ -19,7 +21,7 @@ const STEPS = [
   },
   {
     number: '03',
-    title:  'Vivís la experiencia',
+    title:  'Viven la experiencia',
     description:
       'El día del evento, nosotros nos encargamos de todo. Tú y los tuyos solo tenéis que estar presentes y disfrutar.',
   },

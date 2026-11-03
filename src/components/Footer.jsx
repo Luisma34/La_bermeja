@@ -11,6 +11,29 @@ const LEGAL_LINKS = [
   { label: 'Accesibilidad',           to: '/accesibilidad'          },
 ]
 
+// Temporal: cuando conectemos Supabase, este dato vendrá de contact_info
+const INSTAGRAM_USER = 'la_bermeja_'
+
+// Icono de Instagram propio (Lucide tiene los iconos de marca deprecados)
+function InstagramIcon({ className }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+    </svg>
+  )
+}
+
 function Footer() {
   const currentYear = new Date().getFullYear()
 
@@ -24,20 +47,34 @@ function Footer() {
         {/* Fila principal */}
         <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 md:gap-10">
 
-          {/* Logo + tagline */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <img
-              src="/logo-bermeja.jpg"
-              alt="La Bermeja"
-              className="h-12 sm:h-16 w-auto object-contain rounded"
-              style={{ maxWidth: '120px' }}
-            />
-            <div>
-              <p className="font-display text-olive text-base sm:text-lg leading-tight">La Bermeja</p>
-              <p className="font-body text-olive/50 text-xs sm:text-sm mt-0.5">
-                Raíces canarias · Gran Canaria
-              </p>
+          {/* Logo + tagline + Instagram */}
+          <div className="flex flex-col items-center md:items-start gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <img
+                src="/logo-bermeja.jpg"
+                alt="La Bermeja"
+                className="h-12 sm:h-16 w-auto object-contain rounded"
+                style={{ maxWidth: '120px' }}
+              />
+              <div>
+                <p className="font-display text-olive text-base sm:text-lg leading-tight">La Bermeja</p>
+                <p className="font-body text-olive/50 text-xs sm:text-sm mt-0.5">
+                  Raíces canarias · Gran Canaria
+                </p>
+              </div>
             </div>
+
+            {/* Instagram */}
+            <a
+              href={`https://www.instagram.com/${INSTAGRAM_USER}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de La Bermeja (se abre en una pestaña nueva)"
+              className="inline-flex items-center gap-2 font-body text-xs sm:text-sm text-olive/60 hover:text-terracotta transition-colors duration-200"
+            >
+              <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span>Síguenos en @{INSTAGRAM_USER}</span>
+            </a>
           </div>
 
           {/* Frase de marca — oculta en móvil pequeño, se mueve abajo */}

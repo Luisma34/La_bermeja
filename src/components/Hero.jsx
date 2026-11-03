@@ -1,8 +1,8 @@
 // Hero.jsx — Primera sección, a pantalla completa
 // Mobile-first: textos más pequeños en móvil que escalan en desktop.
 
-import { motion } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
+import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 
 function Hero() {
   return (
@@ -35,11 +35,9 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-display text-offwhite text-3xl sm:text-4xl md:text-5xl leading-tight mb-5 sm:mb-6"
         >
-          No hacemos catering.
+          Escuchamos su historia.
           <br />
-          <span className="text-sand">Creamos experiencias</span>
-          <br />
-          gastronómicas con raíces canarias.
+          <span className="text-sand">Y la servimos.</span>
         </motion.h1>
 
         {/* Subtítulo */}
@@ -49,8 +47,8 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="font-body text-offwhite/75 text-base sm:text-lg md:text-xl max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed"
         >
-          Para personas que quieren que su evento cuente una historia — no que
-          solo se sirva comida.
+          Experiencias gastronómicas con raíces canarias, para que su evento
+          hable de ustedes — no solo de la comida.
         </motion.p>
 
         {/* CTA principal — buen tamaño táctil */}
@@ -80,4 +78,4 @@ function Hero() {
   );
 }
 
-export default Hero
+export default Hero;
