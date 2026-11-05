@@ -1,7 +1,7 @@
 // Events.jsx — Sección "Eventos"
 // MÓVIL: grid 2x2, descripción SIEMPRE visible (no solo en hover, que no funciona en táctil).
 // DESKTOP: grid 4 columnas, descripción aparece en hover.
-// Cuando tengas fotos reales: añade image: "/images/..." a cada evento y descomenta el <img>.
+// Los eventos y sus fotos vienen de Supabase (tablas events + event_photos, bucket event-photos).
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -15,13 +15,18 @@ const PLACEHOLDER_COLORS = [
 ];
 
 function Events() {
+  // Aquí guardo los eventos. Empieza como array vacío para que el .map no pete antes de que lleguen.
   const [events, setEvents] = useState([]);
 
+  // Pido los eventos a Supabase una sola vez al cargar (por eso el [] del final).
   useEffect(() => {
     supabase
       .from("events")
-      // SELECT * FROM events.
-      .select()
+      // Me traigo el evento y, dentro, sus fotos (van relacionadas por la clave foránea).
+      .select(
+        "id, title, description,event_date,location, event_photos(id,storage_path)",
+      )
+      .eq("is_published", true)
       .then(({ data, error }) => {
         // Si Supabase falla (sin conexión, proyecto pausado...), la sección
         // se queda vacía en vez de romper toda la web.
@@ -29,6 +34,7 @@ function Events() {
           console.error("Error al cargar los eventos:", error.message);
           return;
         }
+        // Guardo los eventos. Si data viniera null, pongo [] para que el .map no rompa.
         setEvents(data ?? []);
       });
   }, []);
@@ -68,44 +74,67 @@ function Events() {
 
         {/* Grid: 2 columnas en móvil, 4 en desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
-          {events.map((event, index) => (
-            <motion.div
-              key={event.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative overflow-hidden rounded-xl sm:rounded-2xl aspect-3/4"
-            >
-              {/* Placeholder — reemplazar con <img> cuando haya fotos */}
-              {/* <img src={event.image} alt={event.type} className="w-full h-full object-cover" /> */}
-              <div
-                className={`w-full h-full ${PLACEHOLDER_COLORS[index % 4]} flex items-center justify-center`}
-              >
-                <span className="font-display text-offwhite/20 text-4xl sm:text-6xl lg:text-7xl">
-                  LB
-                </span>
-              </div>
+          {events.map((event, index) => {
+            // La primera foto del evento es la portada. Si no tiene fotos, queda undefined.
+            const firstPhoto = event.event_photos[0];
 
-              {/* Overlay con info:
+            // En la tabla solo guardo la ruta (ej: 1/foto-1.JPG). getPublicUrl la convierte en URL completa.
+            // Si no hay foto, null. OJO: mayúsculas y extensión tienen que coincidir con Storage.
+            const eventPhotoUrl = firstPhoto
+              ? supabase.storage
+                  .from("event-photos")
+                  .getPublicUrl(firstPhoto.storage_path).data.publicUrl
+              : null;
+
+            return (
+              <motion.div
+                key={event.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="group relative overflow-hidden rounded-xl sm:rounded-2xl aspect-3/4"
+              >
+                {/* Si hay portada pinto la foto, si no el placeholder de color */}
+                {firstPhoto ? (
+                  <img
+                    src={eventPhotoUrl}
+                    alt={event.title}
+                    className="w-full h-full object-cover"
+                  ></img>
+                ) : (
+                  <div
+                    className={`w-full h-full ${PLACEHOLDER_COLORS[index % 4]} flex items-center justify-center`}
+                  >
+                    {/* Logo de marca de agua. alt vacío porque es decorativo */}
+                    <img
+                      src="/logo-bermeja.jpg"
+                      alt=""
+                      className="w-1/2 max-w-32 rounded-lg opacity-30"
+                    />
+                  </div>
+                )}
+
+                {/* Overlay con info:
                   - En MÓVIL (< sm): descripción siempre visible
                   - En DESKTOP (≥ sm): descripción solo en hover           */}
-              <div className="absolute inset-0 bg-linear-to-t from-olive/95 via-olive/50 to-transparent flex flex-col justify-end p-3 sm:p-4 lg:p-5">
-                <span className="font-body text-terracotta text-[10px] sm:text-xs uppercase tracking-wider mb-1">
-                  {event.title}
-                </span>
+                <div className="absolute inset-0 bg-linear-to-t from-olive/95 via-olive/50 to-transparent flex flex-col justify-end p-3 sm:p-4 lg:p-5 cursor-pointer">
+                  <span className="font-body text-terracotta text-[10px] sm:text-xs uppercase tracking-wider mb-1">
+                    {event.title}
+                  </span>                        
 
-                {/* Descripción: siempre visible en móvil, aparece en hover en desktop */}
-                <p className="font-body text-offwhite text-xs leading-relaxed mb-1.5 sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity sm:duration-300">
-                  {event.description}
-                </p>
+                  {/* Descripción: siempre visible en móvil, aparece en hover en desktop */}
+                  <p className="font-body text-offwhite text-xs leading-relaxed mb-1.5 sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity sm:duration-300">
+                    {event.description}
+                  </p>
 
-                <span className="font-body text-offwhite/50 text-[10px] sm:text-xs">
-                  {event.location}
-                </span>
-              </div>
-            </motion.div>
-          ))}
+                  <span className="font-body text-offwhite/50 text-[10px] sm:text-xs">
+                    {event.location}
+                  </span>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
