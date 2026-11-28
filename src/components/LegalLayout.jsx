@@ -22,7 +22,7 @@ function LegalLayout({ title, children }) {
           </h1>
 
           {/* Contenido legal — estilos aplicados desde aquí para no repetirlos */}
-          <div className="font-body text-olive/70 text-sm leading-relaxed space-y-6 legal-content">
+          <div className="font-body text-olive/70 text-sm leading-relaxed space-y-6 ">
             {children}
           </div>
 

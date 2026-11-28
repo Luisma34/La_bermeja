@@ -78,6 +78,14 @@ function Events() {
             // La primera foto del evento es la portada. Si no tiene fotos, queda undefined.
             const firstPhoto = event.event_photos[0];
 
+            const eventDate = event.event_date
+              ? new Date(event.event_date).toLocaleDateString("es-ES", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
+              : null;
+
             // En la tabla solo guardo la ruta (ej: 1/foto-1.JPG). getPublicUrl la convierte en URL completa.
             // Si no hay foto, null. OJO: mayúsculas y extensión tienen que coincidir con Storage.
             const eventPhotoUrl = firstPhoto
@@ -93,6 +101,7 @@ function Events() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{scale:1.03}}
                 className="group relative overflow-hidden rounded-xl sm:rounded-2xl aspect-3/4"
               >
                 {/* Si hay portada pinto la foto, si no el placeholder de color */}
@@ -121,16 +130,21 @@ function Events() {
                 <div className="absolute inset-0 bg-linear-to-t from-olive/95 via-olive/50 to-transparent flex flex-col justify-end p-3 sm:p-4 lg:p-5 cursor-pointer">
                   <span className="font-body text-terracotta text-[10px] sm:text-xs uppercase tracking-wider mb-1">
                     {event.title}
-                  </span>                        
-
+                  </span>
                   {/* Descripción: siempre visible en móvil, aparece en hover en desktop */}
                   <p className="font-body text-offwhite text-xs leading-relaxed mb-1.5 sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity sm:duration-300">
                     {event.description}
                   </p>
-
-                  <span className="font-body text-offwhite/50 text-[10px] sm:text-xs">
-                    {event.location}
-                  </span>
+                  {event.location && (
+                    <span className="font-body text-offwhite/50 text-[10px] sm:text-xs">
+                      {event.location}
+                    </span>
+                  )}
+                  {eventDate && (
+                    <span className="font-body text-offwhite/50 text-[10px] sm:text-xs">
+                      {eventDate}
+                    </span>
+                  )}
                 </div>
               </motion.div>
             );

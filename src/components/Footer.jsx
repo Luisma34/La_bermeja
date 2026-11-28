@@ -86,7 +86,7 @@ function Footer() {
           <div className="grid grid-cols-2 md:flex md:flex-col md:items-end gap-x-6 gap-y-2 md:gap-2 w-full md:w-auto">
             {LEGAL_LINKS.map((link) => (
               <Link
-                key={link.to}
+                key={link.label}
                 to={link.to}
                 className="font-body text-xs text-olive/50 hover:text-terracotta transition-colors duration-200 py-0.5"
               >
