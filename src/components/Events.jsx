@@ -27,6 +27,7 @@ function Events() {
         "id, title, description,event_date,location, event_photos(id,storage_path)",
       )
       .eq("is_published", true)
+      .order("event_date", { ascending: false, nullsFirst: false })
       .then(({ data, error }) => {
         // Si Supabase falla (sin conexión, proyecto pausado...), la sección
         // se queda vacía en vez de romper toda la web.
@@ -101,7 +102,7 @@ function Events() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{scale:1.03}}
+                whileHover={{ scale: 1.03 }}
                 className="group relative overflow-hidden rounded-xl sm:rounded-2xl aspect-3/4"
               >
                 {/* Si hay portada pinto la foto, si no el placeholder de color */}
@@ -119,7 +120,7 @@ function Events() {
                     <img
                       src="/logo-bermeja.jpg"
                       alt=""
-                      className="w-1/2 max-w-32 rounded-lg opacity-30"
+                      className="w-1/2 max-w-32 rounded-lg "
                     />
                   </div>
                 )}
