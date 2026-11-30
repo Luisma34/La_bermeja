@@ -41,6 +41,10 @@ function Events() {
       });
   }, []);
 
+  if (events.length === 0) {
+    return null;
+  }
+
   return (
     <section id="events" className="bg-cream py-14 md:py-24 px-5">
       <div className="max-w-6xl mx-auto">
@@ -58,26 +62,16 @@ function Events() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="font-display text-olive text-2xl sm:text-3xl md:text-4xl mb-3 sm:mb-4"
+          className="font-display text-olive text-2xl sm:text-3xl md:text-4xl mb-6 sm:mb-8"
         >
           Cada evento, una historia única
         </motion.h2>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-body text-olive/60 text-sm sm:text-base mb-10 sm:mb-14 max-w-xl"
-        >
-          Próximamente compartiremos aquí las historias que hemos tenido el
-          honor de traducir.
-        </motion.p>
-
         {/* Grid: 2 columnas en móvil, 4 en desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {events.map((event, index) => {
-            // La primera foto del evento es la portada. Si no tiene fotos, queda undefined.
+            // Las fotos llegan ordenadas por sort_order (desde la consulta), así que la [0] es la portada.
+            // Si el evento no tiene fotos, queda undefined y se pinta el placeholder.
             const firstPhoto = event.event_photos[0];
 
             const eventDate = event.event_date
