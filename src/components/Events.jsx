@@ -24,10 +24,11 @@ function Events() {
       .from("events")
       // Me traigo el evento y, dentro, sus fotos (van relacionadas por la clave foránea).
       .select(
-        "id, title, description,event_date,location, event_photos(id,storage_path)",
+        "id, title, description,event_date,location, event_photos(id,storage_path,sort_order)",
       )
       .eq("is_published", true)
       .order("event_date", { ascending: false, nullsFirst: false })
+      .order("sort_order", { referencedTable: "event_photos", ascending: true })
       .then(({ data, error }) => {
         // Si Supabase falla (sin conexión, proyecto pausado...), la sección
         // se queda vacía en vez de romper toda la web.
